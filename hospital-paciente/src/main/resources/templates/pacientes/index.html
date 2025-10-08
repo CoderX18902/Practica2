@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión Hospitalaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+        }
+        .center-content {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 15px;
+        }
+        .btn-hospital {
+            background-color: #00796b;
+            border-color: #00796b;
+        }
+        .btn-hospital:hover {
+            background-color: #004d40;
+            border-color: #004d40;
+        }
+    </style>
+</head>
+<body>
+<div class="center-content">
+    <div class="card p-5 text-center" style="width: 100%; max-width: 500px;">
+        <h1 class="mb-4">Sistema de Gestión Hospitalaria</h1>
+        <p class="text-muted mb-4">
+            Bienvenido al sistema integrado para la gestión de pacientes
+        </p>
+        <a href="/pacientes" class="btn btn-hospital btn-lg w-100 py-3">
+            <strong>Ir al Módulo de Pacientes</strong>
+        </a>
+    </div>
+</div>
+</body>
+</html>

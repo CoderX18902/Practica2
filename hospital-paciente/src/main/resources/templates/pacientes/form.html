@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${paciente.idPaciente} ? 'Editar Paciente' : 'Registrar Paciente'">Formulario de Paciente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="${paciente.idPaciente} ? 'Editar Paciente' : 'Registrar Paciente'">Formulario</h2>
+
+    <!--
+        Si tiene idPaciente → actualizar (POST a /actualizar)
+        Si NO tiene idPaciente → crear (POST a /pacientes)
+    -->
+    <form th:action="@{${paciente.idPaciente} ? '/pacientes/actualizar' : '/pacientes'}"
+          th:object="${paciente}" method="post">
+
+        <!-- Campo oculto: esencial para distinguir entre crear y editar -->
+        <input type="hidden" th:field="*{idPaciente}" />
+
+        <div class="mb-3">
+            <label class="form-label">DNI *</label>
+            <input type="text" class="form-control" th:field="*{dni}" required minlength="8" maxlength="20">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nombres *</label>
+            <input type="text" class="form-control" th:field="*{nombres}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Apellidos *</label>
+            <input type="text" class="form-control" th:field="*{apellidos}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fecha de Nacimiento *</label>
+            <input type="date" class="form-control" th:field="*{fechaNacimiento}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sexo *</label>
+            <select class="form-select" th:field="*{sexo}" required>
+                <option value="">-- Seleccione --</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="form-control" th:field="*{telefono}" maxlength="20">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Correo Electrónico</label>
+            <input type="email" class="form-control" th:field="*{correo}" maxlength="100">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-control" th:field="*{direccion}" maxlength="255">
+        </div>
+
+        <div class="mb-3" th:if="${paciente.idPaciente}">
+            <label class="form-label">Estado</label>
+            <select class="form-select" th:field="*{estado}" required>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <span th:if="${paciente.idPaciente}">Actualizar Paciente</span>
+            <span th:unless="${paciente.idPaciente}">Registrar Paciente</span>
+        </button>
+        <a href="/pacientes" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
