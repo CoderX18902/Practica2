@@ -16,7 +16,7 @@ public class PacienteController {
     @Autowired
     private PacienteService servicio;
 
-    // ⭐ BÚSQUEDA SOLO POR DNI Y NOMBRE ⭐
+    
     @GetMapping
     public String listar(@RequestParam(required = false) String dni,
                          @RequestParam(required = false) String nombre,
