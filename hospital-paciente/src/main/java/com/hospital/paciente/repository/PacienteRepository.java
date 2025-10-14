@@ -11,7 +11,7 @@ public interface PacienteRepository extends JpaRepository<Paciente, Integer> {
 
     boolean existsByDni(String dni);
 
-    // ⭐ NUEVO: Query de búsqueda ⭐
+  
     @Query("SELECT p FROM Paciente p WHERE " +
             "(:dni IS NULL OR :dni = '' OR p.dni LIKE %:dni%) AND " +
             "(:nombre IS NULL OR :nombre = '' OR " +
