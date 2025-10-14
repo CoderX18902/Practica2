@@ -39,6 +39,17 @@ public class PacienteService {
         return nuevo;
     }
 
+    public List<Paciente> buscarPacientes(String dni, String nombre) {
+        return pacienteRepo.buscarPorDniYNombre(dni, nombre);
+    }
+
+    @Transactional
+    public void eliminarAntecedente(Integer idAntecedente) {
+        antecedenteRepo.deleteById(idAntecedente);
+    }
+
+
+
     // === ACTUALIZAR PACIENTE (solo para existentes) ===
     @Transactional
     public void actualizarPaciente(Paciente paciente) {

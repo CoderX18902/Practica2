@@ -8,8 +8,50 @@
 <body>
 <div class="container mt-4">
     <h2>Lista de Pacientes</h2>
-    <a href="/pacientes/nuevo" class="btn btn-success mb-3">Nuevo Paciente</a>
-    <table class="table table-striped">
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <a href="/pacientes/nuevo" class="btn btn-success">Nuevo Paciente</a>
+        </div>
+    </div>
+
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">🔍 Buscar Paciente</h5>
+            <form th:action="@{/pacientes}" method="get" class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">DNI</label>
+                    <input type="text"
+                           class="form-control"
+                           name="dni"
+                           th:value="${dni}"
+                           placeholder="Ingrese DNI">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Nombre</label>
+                    <input type="text"
+                           class="form-control"
+                           name="nombre"
+                           th:value="${nombre}"
+                           placeholder="Ingrese nombre o apellido">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+            <div class="mt-2">
+                <a href="/pacientes" class="btn btn-secondary btn-sm">Limpiar búsqueda</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div th:if="${#lists.isEmpty(pacientes)}" class="alert alert-warning">
+        No se encontraron pacientes con los criterios de búsqueda.
+    </div>
+
+    <table class="table table-striped" th:unless="${#lists.isEmpty(pacientes)}">
         <thead>
         <tr>
             <th>DNI</th>
@@ -22,12 +64,18 @@
         <tr th:each="p : ${pacientes}">
             <td th:text="${p.dni}"></td>
             <td th:text="${p.nombres + ' ' + p.apellidos}"></td>
-            <td th:text="${p.estado}"></td>
+            <td>
+                <span th:if="${p.estado == 'activo'}" class="badge bg-success">Activo</span>
+                <span th:if="${p.estado == 'inactivo'}" class="badge bg-secondary">Inactivo</span>
+            </td>
             <td>
                 <a th:href="@{/pacientes/editar/{id}(id=${p.idPaciente})}" class="btn btn-sm btn-primary">Editar</a>
+                <a th:href="@{/pacientes/{id}/historia(id=${p.idPaciente})}"
+                   class="btn btn-sm btn-success">📋 Historia Clínica</a>
                 <a th:href="@{/pacientes/{id}/antecedentes(id=${p.idPaciente})}" class="btn btn-sm btn-info">Antecedentes</a>
                 <a th:href="@{/pacientes/desactivar/{id}(id=${p.idPaciente})}"
                    class="btn btn-sm btn-danger"
+                   th:if="${p.estado == 'activo'}"
                    onclick="return confirm('¿Desactivar paciente?')">Desactivar</a>
             </td>
         </tr>

@@ -16,21 +16,33 @@ public class PacienteController {
     @Autowired
     private PacienteService servicio;
 
+    // ⭐ BÚSQUEDA SOLO POR DNI Y NOMBRE ⭐
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("pacientes", servicio.listarPacientes());
+    public String listar(@RequestParam(required = false) String dni,
+                         @RequestParam(required = false) String nombre,
+                         Model model) {
+        List<Paciente> pacientes;
+
+        if ((dni != null && !dni.trim().isEmpty()) || (nombre != null && !nombre.trim().isEmpty())) {
+            pacientes = servicio.buscarPacientes(dni, nombre);
+        } else {
+            pacientes = servicio.listarPacientes();
+        }
+
+        model.addAttribute("pacientes", pacientes);
+        model.addAttribute("dni", dni);
+        model.addAttribute("nombre", nombre);
         return "pacientes/lista";
     }
 
     @GetMapping("/nuevo")
     public String formularioNuevo(Model model) {
-        model.addAttribute("paciente", new Paciente()); // idPaciente = null
+        model.addAttribute("paciente", new Paciente());
         return "pacientes/form";
     }
 
     @PostMapping
     public String guardar(@ModelAttribute Paciente paciente) {
-        // paciente.idPaciente es null → crear
         servicio.crearPaciente(paciente);
         return "redirect:/pacientes";
     }
@@ -43,7 +55,6 @@ public class PacienteController {
 
     @PostMapping("/actualizar")
     public String actualizar(@ModelAttribute Paciente paciente) {
-        // paciente.idPaciente tiene valor → actualizar
         servicio.actualizarPaciente(paciente);
         return "redirect:/pacientes";
     }
@@ -54,7 +65,19 @@ public class PacienteController {
         return "redirect:/pacientes";
     }
 
-    // === ANTECEDENTES ===
+    @GetMapping("/{idPaciente}/historia")
+    public String verHistoriaClinica(@PathVariable Integer idPaciente, Model model) {
+        Paciente paciente = servicio.obtenerPorId(idPaciente).orElseThrow();
+        HistoriaClinica historia = servicio.obtenerHistoriaPorPacienteId(idPaciente);
+        List<AntecedenteMedico> antecedentes = servicio.obtenerAntecedentesPorPacienteId(idPaciente);
+
+        model.addAttribute("paciente", paciente);
+        model.addAttribute("historia", historia);
+        model.addAttribute("antecedentes", antecedentes);
+
+        return "pacientes/historia";
+    }
+
     @GetMapping("/{idPaciente}/antecedentes")
     public String verAntecedentes(@PathVariable Integer idPaciente, Model model) {
         Paciente paciente = servicio.obtenerPorId(idPaciente).orElseThrow();
@@ -72,6 +95,13 @@ public class PacienteController {
         HistoriaClinica historia = servicio.obtenerHistoriaPorPacienteId(idPaciente);
         antecedente.setHistoriaClinica(historia);
         servicio.guardarAntecedente(antecedente);
+        return "redirect:/pacientes/" + idPaciente + "/antecedentes";
+    }
+
+    @GetMapping("/{idPaciente}/antecedentes/eliminar/{idAntecedente}")
+    public String eliminarAntecedente(@PathVariable Integer idPaciente,
+                                      @PathVariable Integer idAntecedente) {
+        servicio.eliminarAntecedente(idAntecedente);
         return "redirect:/pacientes/" + idPaciente + "/antecedentes";
     }
 }

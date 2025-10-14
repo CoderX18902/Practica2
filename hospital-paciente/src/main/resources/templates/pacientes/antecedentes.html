@@ -32,9 +32,18 @@
     <div th:if="${#lists.isEmpty(antecedentes)}" class="alert alert-info">
         No hay antecedentes médicos registrados.
     </div>
+
     <ul class="list-group" th:unless="${#lists.isEmpty(antecedentes)}">
-        <li class="list-group-item" th:each="a : ${antecedentes}">
-            <strong th:text="${a.tipo}"></strong>: <span th:text="${a.descripcion}"></span>
+        <li class="list-group-item d-flex justify-content-between align-items-start" th:each="a : ${antecedentes}">
+            <div class="flex-grow-1">
+                <strong th:text="${a.tipo}" class="text-capitalize"></strong>:
+                <span th:text="${a.descripcion}"></span>
+            </div>
+            <a th:href="@{/pacientes/{idPaciente}/antecedentes/eliminar/{idAntecedente}(idPaciente=${paciente.idPaciente}, idAntecedente=${a.idAntecedente})}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('¿Está seguro de eliminar este antecedente?')">
+                🗑️ Eliminar
+            </a>
         </li>
     </ul>
 </div>

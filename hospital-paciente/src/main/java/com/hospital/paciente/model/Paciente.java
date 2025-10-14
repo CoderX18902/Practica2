@@ -28,6 +28,7 @@ public class Paciente {
     private String direccion;
     private String telefono;
     private String correo;
+    
 
     @Column(nullable = false)
     private String estado = "activo";
